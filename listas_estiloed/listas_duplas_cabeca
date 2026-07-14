@@ -1,0 +1,40 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node{
+    int val;
+    struct node*next;
+}node;
+
+node* create_node(int val){
+    node*n=calloc(1,sizeof(node));
+    n->val=val;
+    return n;
+}
+
+node*create_list(){
+    node*cabeca=create_node(NULL);
+    cabeca->next=cabeca;
+    return cabeca;
+}
+
+node*add_list(node*list, int val){
+    node*n=create_node(val);
+    n->next=list->next;
+    list->next=n;
+    return list;
+}
+
+node* remove_list(node*list,node*no){
+    if(no->next==list && no==list->next){
+        free(no);
+        return NULL;
+    }
+    node*ant=no;
+    while(ant->next!=no){
+        ant=ant->next;
+    }
+    ant->next=no->next;
+    free(no);
+    return list;
+}
